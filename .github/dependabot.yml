@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Les montées de version majeure de Vite sont testées à la main avant adoption.
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "cargo"
     directory: "/src-tauri"
     schedule:
