@@ -16,7 +16,15 @@ A custom, lightweight **Minecraft: Java Edition launcher** for Windows, built wi
 
 Get the latest installer from the [Releases](../../releases) page and compare its SHA-256 with `SHA256SUMS.txt`.
 
-> **Windows SmartScreen / antivirus.** Releases are currently **not code-signed**, so Windows may warn about an unrecognised app, and some antivirus engines may produce false positives on new, unsigned binaries. See [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md). You can always rebuild the installer yourself from this source code (see below) and compare behaviour.
+> **Windows SmartScreen / antivirus.** Releases are **not code-signed** (certificate programs require a widely known project), so Windows may warn about an unrecognised app, and an antivirus engine may occasionally produce a false positive on a new binary. Every release is built **only** from this public source by GitHub Actions, with SHA-256 checksums published next to it, so you can verify what you run (see below) or rebuild it yourself.
+
+### Verify your download
+
+```powershell
+Get-FileHash .\XoeLauncher_2.1.1_x64-setup.exe -Algorithm SHA256
+```
+
+The hash must match the line in `SHA256SUMS.txt` of the same release. If an antivirus flags a release, please open an issue with the exact detection name; never disable your antivirus for this.
 
 ## Build from source
 
@@ -38,7 +46,7 @@ Launcher data lives in `%APPDATA%\.xoelauncher` (settings, accounts, instances, 
 
 - Vulnerability reports: see [SECURITY.md](SECURITY.md).
 - What the launcher connects to and stores: [PRIVACY.md](PRIVACY.md).
-- How releases are built and signed: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md).
+- Releases are built from this source by [GitHub Actions](.github/workflows/build.yml), with published SHA-256 checksums.
 
 ## License
 

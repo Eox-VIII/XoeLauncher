@@ -52,9 +52,6 @@ jobs:
           } | Set-Content -Encoding ascii SHA256SUMS.txt
           Pop-Location
 
-      # Planned: once the project is approved by SignPath Foundation, a signing step
-      # (signpath/github-action-submit-signing-request) is added here, before upload.
-
       - uses: actions/upload-artifact@v4
         with:
           name: XoeLauncher-windows
