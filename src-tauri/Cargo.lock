@@ -4929,7 +4929,7 @@ dependencies = [
 name = "xoe-launcher"
 version = "2.1.1"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "dirs 5.0.1",
  "md5",
  "open",
