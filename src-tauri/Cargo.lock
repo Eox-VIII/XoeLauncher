@@ -4944,7 +4944,7 @@ dependencies = [
  "tauri-plugin-single-instance",
  "tokio",
  "ureq",
- "windows-sys 0.52.0",
+ "windows-sys 0.101.0",
  "zip",
 ]
 
