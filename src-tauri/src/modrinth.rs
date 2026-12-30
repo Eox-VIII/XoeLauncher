@@ -20,7 +20,7 @@ use tauri::{AppHandle, Emitter, State};
 use super::{cache_dir, ensure_dirs, safe_rel, AppState};
 
 const API_BASE: &str = "https://api.modrinth.com/v2";
-const UA: &str = "XoeLauncher/2.1.0 (Minecraft launcher)";
+const UA: &str = "XoeLauncher/2.1.1 (Minecraft launcher)";
 
 /// Hôtes autorisés pour un téléchargement lancé depuis Modrinth (CDN officiel).
 fn is_cdn_url(url: &str) -> bool {

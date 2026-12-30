@@ -1,6 +1,6 @@
 [package]
 name = "xoe-launcher"
-version = "2.1.0"
+version = "2.1.1"
 description = "XoeLauncher — Custom Minecraft Launcher"
 authors = ["Eox_VIII"]
 license = "GPL-3.0-only"

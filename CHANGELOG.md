@@ -1,6 +1,11 @@
 # Changelog
 
-## 2.1.0 (in progress)
+## 2.1.1
+- Fix: skin and cape textures were blocked by the new Content-Security-Policy (Mojang texture URLs are now allowed and upgraded to https).
+- Fix: a partial or outdated settings save could erase stored sessions; tokens are now only removed when an account is deleted.
+- Build: compatible with Vite 8; GitHub Actions updated.
+
+## 2.1.0
 - Modrinth browser and installer (mods, packs, shaders, modpacks), `.mrpack` import.
 - News tab (official patch notes), screenshot gallery, home-screen background image.
 - Default options in the style of Minecraft's options menu, default hotbar copy.

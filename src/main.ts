@@ -111,7 +111,7 @@ function renderSidebar(activePage: string): string {
         <img src="${LOGO_URL}" class="sb-logo" alt="XoeLauncher" />
         <div class="sb-brand">
           <span class="sb-name">XoeLauncher</span>
-          <span class="sb-version">v2.1.0</span>
+          <span class="sb-version">v2.1.1</span>
         </div>
       </div>
       <nav class="sb-nav">

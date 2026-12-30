@@ -10,7 +10,7 @@ use super::AppState;
 
 /// Seules ces adresses (contenu officiel du launcher Mojang et site Minecraft) sont joignables.
 const ALLOWED: [&str; 2] = ["https://launchercontent.mojang.com/", "https://www.minecraft.net/"];
-const UA: &str = "Mozilla/5.0 (compatible; XoeLauncher/2.1.0; +https://github.com/Eox-VIII/XoeLauncher)";
+const UA: &str = "Mozilla/5.0 (compatible; XoeLauncher/2.1.1; +https://github.com/Eox-VIII/XoeLauncher)";
 
 /// Télécharge une ressource texte (liste JSON, contenu d'article) d'une adresse autorisée.
 #[tauri::command]

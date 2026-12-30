@@ -9,7 +9,7 @@ import iconUrl from '../assets/icon512.png';
 import licenseText from '../../LICENSE?raw';
 
 const REPO = 'https://github.com/Eox-VIII/XoeLauncher';
-const FALLBACK_VERSION = '2.1.0';
+const FALLBACK_VERSION = '2.1.1';
 
 const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

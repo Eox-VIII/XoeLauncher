@@ -786,6 +786,7 @@ function bindAccountsEvents(): void {
     if (removeBtn) {
       const removedId = removeBtn.dataset['removeId']!;
       removeAccount(removedId);
+      await invoke('forget_account', { accountId: removedId }).catch(() => { /* ignoré */ });
       await saveConfig();
       // Suppression : retire simplement la carte du DOM (léger).
       removeBtn.closest('.account-card')?.remove();

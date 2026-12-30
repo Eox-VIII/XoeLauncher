@@ -135,6 +135,14 @@ fn strip_config_tokens(state: &AppState, content: &str, prune: bool) -> (String,
     (out, changed)
 }
 
+/// Suppression explicite d'un compte : efface ses jetons chiffrés.
+#[tauri::command]
+fn forget_account(state: State<'_, AppState>, account_id: String) -> Result<(), String> {
+    let mut map = state.tokens.lock().map_err(|_| "Verrou des jetons indisponible".to_string())?;
+    if map.remove(&account_id).is_some() { secrets::save(&tokens_path(), &map)?; }
+    Ok(())
+}
+
 #[tauri::command]
 fn get_config(state: State<'_, AppState>) -> String {
     let path = config_path();
@@ -148,7 +156,9 @@ fn get_config(state: State<'_, AppState>) -> String {
 #[tauri::command]
 fn save_config(state: State<'_, AppState>, content: String) -> Result<(), String> {
     ensure_dirs();
-    let (clean, _) = strip_config_tokens(&state, &content, true);
+    // Pas de purge ici : une sauvegarde d'interface partielle ou ancienne ne doit JAMAIS
+    // pouvoir effacer des sessions (voir `forget_account`, appelée à la suppression d'un compte).
+    let (clean, _) = strip_config_tokens(&state, &content, false);
     fs::write(config_path(), clean).map_err(|e| e.to_string())
 }
 
@@ -292,13 +302,13 @@ async fn finish_auth_chain(client: &Client, ms_access_token: &str, ms_refresh_to
 
     if let Some(skins) = profile["skins"].as_array() {
         if let Some(s) = skins.iter().find(|s| s["state"] == "ACTIVE") {
-            skin_url     = s["url"].as_str().map(|x| x.to_string());
+            skin_url     = s["url"].as_str().map(https_texture_url);
             skin_variant = s["variant"].as_str().map(|v| if v == "SLIM" { "slim".into() } else { "classic".into() });
         }
     }
     if let Some(capes) = profile["capes"].as_array() {
         if let Some(c) = capes.iter().find(|c| c["state"] == "ACTIVE") {
-            cape_url = c["url"].as_str().map(|x| x.to_string());
+            cape_url = c["url"].as_str().map(https_texture_url);
         }
     }
 
@@ -550,13 +560,21 @@ struct CapeEntry {
     active: bool,
 }
 
+/// Mojang renvoie parfois des URL de textures en `http://` : on force le https.
+fn https_texture_url(u: &str) -> String {
+    match u.strip_prefix("http://textures.minecraft.net/") {
+        Some(rest) => format!("https://textures.minecraft.net/{rest}"),
+        None => u.to_string(),
+    }
+}
+
 fn capes_from_profile(profile: &Value) -> Vec<CapeEntry> {
     profile["capes"].as_array().map(|arr| {
         arr.iter().filter_map(|c| {
             Some(CapeEntry {
                 id:     c["id"].as_str()?.to_string(),
                 alias:  c["alias"].as_str().unwrap_or("").to_string(),
-                url:    c["url"].as_str()?.to_string(),
+                url:    https_texture_url(c["url"].as_str()?),
                 active: c["state"] == "ACTIVE",
             })
         }).collect()
@@ -2081,7 +2099,7 @@ async fn launch_game(
     let mut vars: std::collections::HashMap<&str, String> = std::collections::HashMap::new();
     vars.insert("natives_directory",   natives_dir.clone());
     vars.insert("launcher_name",       "XoeLauncher".to_string());
-    vars.insert("launcher_version",    "2.1.0".to_string());
+    vars.insert("launcher_version",    "2.1.1".to_string());
     vars.insert("classpath",           classpath_str.clone());
     vars.insert("library_directory",   minecraft_dir().join("libraries").to_string_lossy().to_string());
     vars.insert("classpath_separator", classpath_separator().to_string());
@@ -3068,7 +3086,7 @@ pub fn run() {
         .manage(AppState {
             client: Arc::new(Mutex::new(
                 Client::builder()
-                    .user_agent("XoeLauncher/2.1.0")
+                    .user_agent("XoeLauncher/2.1.1")
                     .http1_only()  // Force HTTP/1.1 — Mojang Spring multipart rejects HTTP/2
                     .build()
                     .expect("Failed to build HTTP client")
@@ -3116,7 +3134,7 @@ pub fn run() {
             set_home_background,
             read_home_background,
             clear_home_background,
-            get_config, save_config, open_browser,
+            get_config, save_config, forget_account, open_browser,
             start_ms_auth, poll_ms_auth, refresh_account,
             list_skins, save_skin_to_list, delete_skin,
             read_file_base64, upload_skin,
