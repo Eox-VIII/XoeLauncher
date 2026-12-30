@@ -1,0 +1,26 @@
+# Build outputs
+src-tauri/target/
+src-tauri/gen/
+dist/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Secrets / local data (never commit)
+.env
+.env.*
+config.json
+*.pem
+*.pfx
+*.p12
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and archives
+*.log
+*.zip

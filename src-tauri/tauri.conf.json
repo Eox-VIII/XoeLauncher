@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "XoeLauncher",
+  "version": "2.1.0",
+  "identifier": "com.xoelauncher.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "XoeLauncher",
+        "width": 1200,
+        "height": 750,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: asset: http://asset.localhost; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost data: blob:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
+      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: asset: http://asset.localhost; font-src 'self' data:; connect-src 'self' ws://localhost:1420 http://localhost:1420 ipc: http://ipc.localhost data: blob:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Eox_VIII",
+    "copyright": "Copyright © 2026 Eox_VIII",
+    "category": "Game",
+    "shortDescription": "Custom Minecraft launcher",
+    "longDescription": "XoeLauncher is an unofficial, lightweight Minecraft: Java Edition launcher with instances, mod loaders, a Modrinth browser, skins and a screenshot gallery.",
+    "homepage": "https://github.com/Eox-VIII/XoeLauncher",
+    "license": "GPL-3.0-only",
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon512.png"
+    ]
+  }
+}
